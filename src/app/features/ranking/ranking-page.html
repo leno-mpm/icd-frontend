@@ -1,0 +1,80 @@
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__eyebrow">Carrera de Computación</div>
+    <h1 class="hero__title">Ranking de Calidad Docente</h1>
+    <p class="hero__desc muted">
+      Índice compuesto (ICD) calculado a partir de las encuestas de heteroevaluación y del
+      análisis de comentarios de los estudiantes.
+    </p>
+  </div>
+</section>
+
+<div class="contenido">
+  <section class="filters card">
+    <label class="filter">
+      <span class="filter__label">Materia</span>
+      <select (change)="onMateriaChange($any($event.target).value)">
+        <option value="">Todas</option>
+        @for (m of materias(); track m.id) {
+          <option [value]="m.id">{{ m.codigo }} — {{ m.nombre }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="filter">
+      <span class="filter__label">Período</span>
+      <select (change)="onPeriodoChange($any($event.target).value)">
+        <option value="">Todos</option>
+        @for (p of periodos(); track p.id) {
+          <option [value]="p.id">{{ p.anio }}-{{ p.termino }}</option>
+        }
+      </select>
+    </label>
+
+    @if (!cargando()) {
+      <span class="filters__count muted">{{ resultados().length }} resultados</span>
+    }
+  </section>
+
+  @if (cargando()) {
+    <p class="muted estado">Cargando ranking…</p>
+  } @else if (error()) {
+    <p class="estado estado--error">{{ error() }}</p>
+  } @else if (resultados().length === 0) {
+    <p class="muted estado">
+      Todavía no hay resultados del modelo cargados para este filtro.
+    </p>
+  } @else {
+    <div class="ranking-list">
+      @for (r of resultados(); track r.docenteId + r.materiaCodigo + r.periodoAnio) {
+        <a
+          class="rank-row"
+          [routerLink]="['/docentes', r.docenteId]"
+          [queryParams]="{ materiaId: r.materiaId, periodoId: r.periodoId }"
+        >
+          <div class="rank-row__pos rank-row__pos--{{ colorMedalla(r.ranking) }}">{{ r.ranking }}</div>
+          <div class="rank-row__avatar">{{ iniciales(r) }}</div>
+
+          <div class="rank-row__info">
+            <div class="rank-row__name">{{ r.docenteNombres }} {{ r.docenteApellidos }}</div>
+            <div class="rank-row__badges">
+              <span class="badge-mono badge-mono--blue">{{ r.materiaCodigo }}</span>
+              <span class="badge-mono">{{ r.periodoAnio }}-{{ r.periodoTermino }}</span>
+            </div>
+          </div>
+
+          <div class="rank-row__score">
+            <div class="rank-row__bar">
+              <div class="rank-row__bar-fill" [style.width.%]="r.icd * 100"></div>
+            </div>
+            <div class="rank-row__icd">
+              <div class="rank-row__icd-value tabular">{{ (r.icd * 100).toFixed(0) }}</div>
+              <div class="rank-row__icd-label">ICD</div>
+            </div>
+            <div class="rank-row__chevron">›</div>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</div>

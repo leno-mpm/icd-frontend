@@ -1,0 +1,112 @@
+// Design tokens — paleta tomada de los mockups del usuario ("Perfil
+// docente rediseñado" / "Ranking Docente"): Figtree + JetBrains Mono,
+// azul marino + dorado/plateado/bronce para rangos.
+:root {
+  color-scheme: light;
+
+  --surface-page: #f4f5f9;
+  --surface-card: #fcfcfb;
+  --text-primary: #121a2c;
+  --text-secondary: #676d80;
+  --text-muted: #676d80;
+  --border-hairline: #e2e5ee;
+  --gridline: #e8eaf2;
+
+  --navy: #1b2f5b;
+  --navy-ink: #122244;
+  --soft-blue: #e6ebf4;
+  --gold-bg: #fdf1d6;
+  --gold-fg: #a86a00;
+  --silver-bg: #eceef4;
+  --silver-fg: #5a6075;
+  --bronze-bg: #f6e6da;
+  --bronze-fg: #9a5a2c;
+
+  // Alias retro-compatibles (otras paginas todavia referencian seq-*)
+  --seq-100: var(--soft-blue);
+  --seq-250: #9fb0c9;
+  --seq-450: var(--navy);
+  --seq-600: var(--navy-ink);
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px rgba(18, 26, 44, 0.04), 0 4px 16px rgba(18, 26, 44, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --surface-page: #0d0e12;
+    --surface-card: #171a22;
+    --text-primary: #ffffff;
+    --text-secondary: #a9afc2;
+    --text-muted: #8389a0;
+    --border-hairline: #2a2e3a;
+    --gridline: #2a2e3a;
+
+    --navy: #3a5a9e;
+    --navy-ink: #1b2f5b;
+    --soft-blue: #1f2a42;
+
+    --seq-100: var(--soft-blue);
+    --seq-250: #5a6e95;
+    --seq-450: var(--navy);
+    --seq-600: #86b6ef;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--navy-ink);
+}
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

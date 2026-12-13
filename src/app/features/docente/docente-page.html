@@ -1,0 +1,167 @@
+<a class="back-link" routerLink="/">← Volver al ranking</a>
+
+@if (docente(); as d) {
+  <section class="profile-card">
+    <div class="profile-card__cover"></div>
+    <div class="profile-card__body">
+      <div class="profile-card__avatar">{{ iniciales }}</div>
+      <div class="profile-card__info">
+        <div class="profile-card__label">Docente · Computación</div>
+        <h1 class="profile-card__name">{{ d.nombres }} {{ d.apellidos }}</h1>
+        <div class="muted profile-card__faculty">
+          Facultad de Ingeniería en Electricidad y Computación · ESPOL
+        </div>
+      </div>
+      @if (!cargando() && registros().length > 0) {
+        <div class="profile-card__stats">
+          <div class="stat">
+            <div class="stat__value">{{ icdPromedio }}</div>
+            <div class="stat__label muted">ICD promedio</div>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <div class="stat__value stat__value--ink">{{ registros().length }}</div>
+            <div class="stat__label muted">Periodo{{ registros().length === 1 ? '' : 's' }} evaluado{{ registros().length === 1 ? '' : 's' }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+@if (contextoMateriaId() && contextoPeriodoId() && !cargando() && registros().length > 0) {
+  <div class="contexto-banner">
+    Mostrando solo {{ registros()[0].materiaCodigo }} · {{ registros()[0].periodoAnio }}-{{ registros()[0].periodoTermino }}.
+    <a [routerLink]="['/docentes', docenteId()]">Ver historial completo →</a>
+  </div>
+}
+
+@if (cargando()) {
+  <p class="muted estado">Cargando…</p>
+} @else if (error()) {
+  <p class="estado estado--error">{{ error() }}</p>
+} @else if (registros().length === 0) {
+  <p class="muted estado">No hay resultados del modelo para este docente todavía.</p>
+} @else {
+  @if (!contextoMateriaId() && insignias().length > 0) {
+    <section class="seccion">
+      <div class="seccion__header">
+        <h2>Logros</h2>
+        <span class="muted">{{ insignias().length }} reconocimientos</span>
+      </div>
+      <div class="logros-grid">
+        @for (i of insignias(); track i.titulo) {
+          <div class="logro-card">
+            <div class="logro-card__badge logro-card__badge--{{ colorInsignia(i) }}">{{ i.icono }}</div>
+            <div class="logro-card__texto">
+              <div class="logro-card__titulo">{{ i.titulo }}</div>
+              <div class="logro-card__desc muted">{{ i.descripcion }}</div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="seccion">
+    <div class="seccion__header">
+      <h2>Historial</h2>
+      <span class="muted">Por periodo académico</span>
+    </div>
+    <div class="historial-list">
+      @for (r of registros(); track r.materiaCodigo + r.periodoAnio + r.periodoTermino; let i = $index) {
+        <div class="historial-row">
+          <div class="historial-row__main" (click)="toggleFila(i)">
+            <div class="historial-row__icd">
+              <div class="historial-row__icd-label">ICD</div>
+              <div class="historial-row__icd-value tabular">{{ (r.icd * 100).toFixed(0) }}</div>
+              @if (delta(i); as d) {
+                <div class="historial-row__delta historial-row__delta--{{ d.signo }}">{{ d.texto }}</div>
+              } @else {
+                <div class="historial-row__delta">Inicio</div>
+              }
+            </div>
+
+            <div class="historial-row__info">
+              <div class="historial-row__badges">
+                <span class="badge-periodo">{{ r.periodoAnio }}-{{ r.periodoTermino }}</span>
+                <span class="badge-rank" [class.badge-rank--top]="r.ranking === 1">Puesto #{{ r.ranking }}</span>
+              </div>
+              <div>
+                <div class="historial-row__materia">{{ r.materiaNombre || r.materiaCodigo }}</div>
+                <div class="muted historial-row__meta">
+                  {{ r.materiaCodigo }} · Promedio criterios {{ promedioCriterios(r) }}/5
+                </div>
+              </div>
+            </div>
+
+            <div class="historial-row__right">
+              <div class="sparkline">
+                @for (c of r.criterios; track c.criterio) {
+                  <div class="sparkline__bar" [style.height.px]="alturaSpark(c.valor)"></div>
+                }
+              </div>
+              <div class="chevron">{{ isOpen(i) ? '▲' : '▼' }}</div>
+            </div>
+          </div>
+
+          @if (isOpen(i)) {
+            <div class="historial-row__detalle">
+              <div class="detalle-grid">
+                @for (c of r.criterios; track c.criterio) {
+                  <div class="detalle-card">
+                    <div class="detalle-card__valor">
+                      {{ c.valor.toFixed(1) }}<span class="muted">/5</span>
+                    </div>
+                    <div class="detalle-card__barra">
+                      <div class="detalle-card__fill" [style.width.%]="anchoBarra(c.valor)"></div>
+                    </div>
+                    <div class="detalle-card__label">{{ nombreCriterio[c.criterio] ?? c.criterio }}</div>
+                  </div>
+                }
+              </div>
+
+              @if (r.fortalezas.length > 0 || r.debilidades.length > 0) {
+                <div class="tag-group">
+                  @for (f of r.fortalezas; track f.criterio) {
+                    <span class="tag tag--good">
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                        <path d="M3 8.5 6.5 12 13 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Fortaleza · {{ nombreCriterio[f.criterio] ?? f.criterio }}
+                    </span>
+                  }
+                  @for (dd of r.debilidades; track dd.criterio) {
+                    <span class="tag tag--serious">
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                        <path d="M8 2 1 14h14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M8 6.5v3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        <circle cx="8" cy="11.6" r="0.9" fill="currentColor"/>
+                      </svg>
+                      Punto de mejora · {{ nombreCriterio[dd.criterio] ?? dd.criterio }}
+                    </span>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (comentarios().length > 0) {
+    <section class="seccion">
+      <div class="seccion__header">
+        <h2>Lo que dicen los estudiantes</h2>
+      </div>
+      <div class="comentarios-grid">
+        @for (c of comentarios(); track c.texto) {
+          <blockquote class="quote" [class]="'quote--' + tonoComentario(c)">
+            “{{ c.texto }}”
+          </blockquote>
+        }
+      </div>
+    </section>
+  }
+}
