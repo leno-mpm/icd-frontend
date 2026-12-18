@@ -57,6 +57,9 @@
 
           <div class="rank-row__info">
             <div class="rank-row__name">{{ r.docenteNombres }} {{ r.docenteApellidos }}</div>
+            @if (r.materiaNombre) {
+              <div class="rank-row__materia muted">{{ r.materiaNombre }}</div>
+            }
             <div class="rank-row__badges">
               <span class="badge-mono badge-mono--blue">{{ r.materiaCodigo }}</span>
               <span class="badge-mono">{{ r.periodoAnio }}-{{ r.periodoTermino }}</span>

@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { DocenteResumen } from '../../core/models';
@@ -18,12 +19,17 @@ function normalizar(s: string): string {
 })
 export class DocentesListaPage implements OnInit {
   private readonly api = inject(ApiService);
+  private readonly meta = inject(Meta);
 
   readonly docentes = signal<DocenteResumen[]>([]);
   readonly filtro = signal('');
   readonly cargando = signal(true);
 
   ngOnInit(): void {
+    this.meta.updateTag({
+      name: 'description',
+      content: 'Busca a un docente de la Carrera de Computación de ESPOL y revisa su índice de calidad docente por materia y periodo.',
+    });
     this.api.getDocentesResumen().subscribe({
       next: (d) => {
         this.docentes.set(d);

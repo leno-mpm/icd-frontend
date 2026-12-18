@@ -25,33 +25,10 @@
 }
 
 .topbar__mark {
-  width: 40px;
-  height: 40px;
+  width: 53px;
+  height: 34px;
   flex: none;
-  border-radius: 11px;
-  background: var(--navy);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
-  padding-bottom: 10px;
-}
-.topbar__bar {
-  width: 5px;
-  border-radius: 2px;
-}
-.topbar__bar--1 {
-  height: 8px;
-  background: #9fb0c9;
-}
-.topbar__bar--2 {
-  height: 14px;
-  background: #dbe3ef;
-}
-.topbar__bar--3 {
-  height: 20px;
-  background: var(--gold-fg, #e0b04a);
-  background: #e0b04a;
+  object-fit: contain;
 }
 
 .topbar__titles {
@@ -91,6 +68,20 @@
 .topbar__tag {
   color: var(--text-muted);
   font-size: 15px;
+}
+
+.topbar__contact {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--gold-bg, #fdf1d6);
+  border: 1px solid #e0b04a;
+  border-radius: 999px;
+  padding: 6px 16px;
+}
+.topbar__contact:hover {
+  background: #e0b04a;
+  color: #fff;
 }
 
 .page {

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Este archivo se puede regenerar completo (rutas estaticas + una entrada
+  /docentes/:id por cada docente real) con:
+
+    SITE_URL=https://tu-dominio-real.ec API_URL=https://tu-dominio-real.ec/api \
+      node scripts/generar-sitemap.mjs
+
+  Mientras tanto (sin dominio todavia) solo trae las 2 rutas estaticas,
+  con el placeholder TU-DOMINIO-AQUI por reemplazar.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://TU-DOMINIO-AQUI.ec/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://TU-DOMINIO-AQUI.ec/docentes</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

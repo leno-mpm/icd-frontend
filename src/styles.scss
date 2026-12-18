@@ -70,6 +70,13 @@ html,
 body {
   margin: 0;
   padding: 0;
+  // Los heroes full-bleed de cada pagina usan `width: 100vw` + margen
+  // negativo para pintar borde a borde (ver ranking-page.scss /
+  // docentes-lista-page.scss) — en navegadores con scrollbar vertical no
+  // superpuesta, 100vw incluye el ancho de esa scrollbar y desborda unos
+  // px a la derecha. Este overflow-x:hidden lo neutraliza sin tocar el
+  // truco de diseño.
+  overflow-x: hidden;
   background: var(--surface-page);
   color: var(--text-primary);
   font-family: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;

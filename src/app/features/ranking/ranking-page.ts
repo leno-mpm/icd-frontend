@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { Materia, Periodo, ResultadoRanking } from '../../core/models';
@@ -11,6 +12,7 @@ import { Materia, Periodo, ResultadoRanking } from '../../core/models';
 })
 export class RankingPage implements OnInit {
   private readonly api = inject(ApiService);
+  private readonly meta = inject(Meta);
 
   readonly materias = signal<Materia[]>([]);
   readonly periodos = signal<Periodo[]>([]);
@@ -22,6 +24,11 @@ export class RankingPage implements OnInit {
   readonly periodoSeleccionado = signal<number | null>(null);
 
   ngOnInit(): void {
+    this.meta.updateTag({
+      name: 'description',
+      content:
+        'Ranking de calidad docente de la Carrera de Computación de ESPOL, calculado con criterios cuantitativos y análisis de comentarios de estudiantes.',
+    });
     this.api.getMaterias().subscribe((m) => this.materias.set(m));
     this.api.getPeriodos().subscribe((p) => this.periodos.set(p));
     this.cargarRanking();
